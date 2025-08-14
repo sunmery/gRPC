@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+// File overview 文件概述
+
+package api;
+option go_package = "learn/api";
+
+service Say{
+  rpc SayHelloList23(stream Req)returns(stream Res){}
+}
+message Req {
+  string name = 1;
+
+}
+
+message Res {
+  string msg = 1;
+}

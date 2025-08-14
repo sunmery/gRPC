@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+// File overview 文件概述
+
+package api;
+option go_package = "learn/api";
+
+service Say {
+  rpc SayHello(Req) returns (Res) {}
+}
+
+message Result {
+  int32 code = 1;
+  string name = 2;
+}
+
+message Error {
+  string detil = 1;
+  int32 code = 2;
+}
+
+message Req {
+ string name = 1;
+}
+
+message Res {
+  oneof reply {
+    Result result = 1;
+    Error error = 2;
+  }
+}

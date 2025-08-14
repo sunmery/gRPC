@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+// File overview 文件概述
+
+package api;
+option go_package = "learn/api";
+import "google/protobuf/field_mask.proto";
+
+service BookShop {
+  rpc UpdateBookField(Update) returns(Reply){}
+}
+message Book {
+  string id = 1;          // 主键（不可更新）
+  string title = 2;       // 书名
+  string author = 3;      // 作者
+  int32 page_count = 4;   // 页数
+  string isbn = 5;        // ISBN
+}
+
+message Update{
+  Book book = 1;
+  google.protobuf.FieldMask update_field = 2;
+}
+
+message Reply {
+  string message = 1;
+}
